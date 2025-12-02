@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campusphere - Onboarding</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #000000;
+            --bg-secondary: #111111;
+            --bg-card: #1a1a1a;
+            --text-primary: #ffffff;
+            --text-secondary: #888888;
+            --accent-gold: #FFD700;
+            --accent-purple: #8B5CF6;
+            --accent-pink: #EC4899;
+            --accent-cyan: #06B6D4;
+            --accent-green: #10B981;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --gradient-primary: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            --gradient-secondary: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+            --gradient-card: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.1;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .bg-orb:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            background: var(--gradient-primary);
+            top: 10%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+
+        .bg-orb:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            background: var(--gradient-secondary);
+            top: 60%;
+            right: -10%;
+            animation-delay: -10s;
+        }
+
+        .bg-orb:nth-child(3) {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, #06B6D4 0%, #0EA5E9 100%);
+            bottom: 20%;
+            left: 20%;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+
+            33% {
+                transform: translateY(-30px) scale(1.1);
+            }
+
+            66% {
+                transform: translateY(15px) scale(0.9);
+            }
+        }
+
+        /* Container & Pages */
+        .container {
+            max-width: 450px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .page {
+            display: none;
+            animation: fadeInSlide 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeInSlide {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Headers */
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .app-logo {
+            font-size: clamp(2.5rem, 8vw, 3.5rem);
+            font-weight: 400;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.3));
+            }
+
+            to {
+                filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.5));
+            }
+        }
+
+        .page-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-subtitle {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: var(--glass-bg);
+            border-radius: 2px;
+            margin: 1rem 0 2rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.75rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1.1rem 1.25rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            color: var(--text-primary);
+            font-size: 1.05rem;
+            transition: all .3s;
+            outline: none;
+        }
+
+        .form-input:focus {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .form-input::placeholder {
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        /* Passions */
+        .passions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .passion-item {
+            background: var(--gradient-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            padding: 1.25rem 1rem;
+            text-align: center;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all .3s;
+            position: relative;
+            overflow: hidden;
+            font-weight: 500;
+            font-size: .95rem;
+        }
+
+        .passion-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border-color: var(--accent-gold);
+        }
+
+        .passion-item.selected {
+            border-color: var(--accent-gold);
+            color: var(--bg-primary);
+            font-weight: 600;
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(255, 215, 0, 0.4);
+            background: var(--gradient-primary);
+        }
+
+        /* Selected interests */
+        .selected-display {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.5rem;
+            min-height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: .75rem;
+        }
+
+        .selected-text {
+            font-size: .95rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        .selection-count {
+            background: var(--gradient-primary);
+            color: var(--bg-primary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            min-width: 40px;
+            text-align: center;
+            display: none;
+        }
+
+        /* Buttons */
+        .btn {
+            width: 100%;
+            padding: 1.1rem 1.25rem;
+            border: none;
+            border-radius: 16px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .3s;
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            left: -100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left .5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: var(--bg-primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        /* Welcome overlay */
+        .welcome-animation {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 1;
+            transition: opacity .5s ease-out;
+        }
+
+        .welcome-animation.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .welcome-logo {
+            font-size: 3.25rem;
+            font-weight: 400;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .container {
+                padding: 1.5rem 1rem;
+            }
+
+            .passions-grid {
+                grid-template-columns: 1fr;
+                gap: .75rem;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .app-logo {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-animation">
+        <div class="bg-orb"></div>
+        <div class="bg-orb"></div>
+        <div class="bg-orb"></div>
+    </div>
+
+    <!-- Welcome Animation (safe to remove if you don't want it) -->
+    <div class="welcome-animation" id="welcomeAnimation">
+        <div class="welcome-logo">Campusphere</div>
+    </div>
+
+    <!-- Page 1: Welcome & Name -->
+    <div class="container page active" id="page1">
+        <div class="progress-bar">
+            <div class="progress-fill" style="width:33.33%"></div>
+        </div>
+        <div class="page-header">
+            <h1 class="app-logo">Welcome to<br>Campusphere</h1>
+            <p class="page-subtitle">Let's start by getting to know you better. Your journey to amazing campus
+                connections begins here.</p>
+        </div>
+        <div class="form-group">
+            <label class="form-label" for="fullName">What should we call you?</label>
+            <input type="text" id="fullName" class="form-input" placeholder="Enter your full name" />
+        </div>
+        <button class="btn btn-primary" id="page1Continue">Continue</button>
+    </div>
+
+    <!-- Page 2: Passions -->
+    <div class="container page" id="page2">
+        <div class="progress-bar">
+            <div class="progress-fill" style="width:66.66%"></div>
+        </div>
+        <div class="page-header">
+            <h1 class="page-title">Your Passions</h1>
+            <p class="page-subtitle">Select at least 3 interests to connect with like-minded students and discover
+                relevant events.</p>
+        </div>
+        <div class="passions-grid" id="passionList">
+            <div class="passion-item" data-passion="Innovation & Tech">🚀 Innovation & Tech</div>
+            <div class="passion-item" data-passion="Art & Design">🎨 Art & Design</div>
+            <div class="passion-item" data-passion="Science">🔬 Science</div>
+            <div class="passion-item" data-passion="Literature">📚 Literature</div>
+            <div class="passion-item" data-passion="Music & Arts">🎵 Music & Arts</div>
+            <div class="passion-item" data-passion="Current Affairs">📰 Current Affairs</div>
+            <div class="passion-item" data-passion="Community Work">🤝 Community Work</div>
+            <div class="passion-item" data-passion="Coding">💻 Coding</div>
+            <div class="passion-item" data-passion="Gaming">🎮 Gaming</div>
+            <div class="passion-item" data-passion="Food & Cooking">🍳 Food & Cooking</div>
+            <div class="passion-item" data-passion="Digital Media">📱 Digital Media</div>
+            <div class="passion-item" data-passion="Film & Theatre">🎭 Film & Theatre</div>
+            <div class="passion-item" data-passion="Photography">📸 Photography</div>
+            <div class="passion-item" data-passion="Entrepreneurship">💼 Entrepreneurship</div>
+            <div class="passion-item" data-passion="Wellness & Fitness">💪 Wellness & Fitness</div>
+        </div>
+
+        <div class="selected-display" id="selectedDisplay">
+            <div class="selected-text" id="selectedText">No interests selected yet. Pick at least 3 to continue</div>
+            <div class="selection-count" id="selectionCount">0</div>
+        </div>
+
+        <button class="btn btn-primary" id="continueBtn" disabled>Continue</button>
+    </div>
+
+    <!-- Page 3: Sign In -->
+    <div class="container page" id="signInPage">
+        <div class="progress-bar">
+            <div class="progress-fill" style="width:100%"></div>
+        </div>
+        <div class="page-header">
+            <h1 class="page-title">Almost There!</h1>
+            <p class="page-subtitle">Sign in to save your preferences and start connecting with your campus community.
+            </p>
+        </div>
+        <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <input type="email" id="email" class="form-input" placeholder="your.email@university.edu" />
+        </div>
+        <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <input type="password" id="password" class="form-input" placeholder="Create a secure password" />
+        </div>
+        <button class="btn btn-primary" id="finishBtn">Get Started</button>
+        <div style="text-align:center;margin-top:1.25rem;color:var(--text-secondary);font-size:.9rem;">Already have an
+            account? <span style="color:var(--accent-gold);cursor:pointer;font-weight:600;" id="signInLink">Sign in
+                here</span></div>
+    </div>
+
+    <script>
+        (function () {
+            // --- Safe element getters ---
+            const $ = (sel) => document.querySelector(sel);
+            const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+            const exists = (el) => !!el;
+
+            // Cache elements (may be null if markup changes; always check before using)
+            const pages = $$('.page');
+            const page1 = $('#page1');
+            const page2 = $('#page2');
+            const signInPage = $('#signInPage');
+            const welcomeAnimation = $('#welcomeAnimation');
+
+            const fullNameInput = $('#fullName');
+            const page1Continue = $('#page1Continue');
+
+            const passionItems = $$('#passionList .passion-item');
+            const selectedText = $('#selectedText');
+            const selectionCount = $('#selectionCount');
+            const continueBtn = $('#continueBtn');
+
+            const emailInput = $('#email');
+            const passwordInput = $('#password');
+            const finishBtn = $('#finishBtn');
+            const signInLink = $('#signInLink');
+
+            let selectedPassions = [];
+            let storedName = '';
+
+            // Welcome overlay fade-out (guarded)
+            window.addEventListener('load', () => {
+                document.body.style.opacity = '1';
+                if (exists(welcomeAnimation)) {
+                    setTimeout(() => {
+                        welcomeAnimation.classList.add('fade-out');
+                        setTimeout(() => { welcomeAnimation.style.display = 'none'; }, 500);
+                    }, 800);
+                }
+            });
+
+            // Page helpers
+            function showPage(pageId) {
+                if (!pages.length) return; // nothing to do if pages missing
+                pages.forEach(p => p.classList.remove('active'));
+                const target = document.getElementById(pageId);
+                if (target) target.classList.add('active');
+            }
+
+            function isValidEmail(email) {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            }
+
+            function showError(message) {
+                const toast = document.createElement('div');
+                toast.style.cssText = `position:fixed;top:2rem;left:50%;transform:translateX(-50%);background:rgba(220,38,38,.92);color:#fff;padding:1rem 1.25rem;border-radius:12px;z-index:9999;font-weight:700;max-width:90%;text-align:center;`;
+                toast.textContent = message;
+                document.body.appendChild(toast);
+                setTimeout(() => toast.remove(), 2800);
+            }
+
+            // Passion tile behavior
+            passionItems.forEach((item) => {
+                item.addEventListener('click', () => togglePassion(item));
+            });
+
+            function togglePassion(el) {
+                const passion = el.getAttribute('data-passion');
+                const isSelected = el.classList.contains('selected');
+                if (isSelected) {
+                    el.classList.remove('selected');
+                    selectedPassions = selectedPassions.filter(p => p !== passion);
+                } else {
+                    el.classList.add('selected');
+                    if (!selectedPassions.includes(passion)) selectedPassions.push(passion);
+                }
+                updateSelectedDisplay();
+            }
+
+            function updateSelectedDisplay() {
+                if (!selectedText || !selectionCount || !continueBtn) return;
+                const count = selectedPassions.length;
+                selectionCount.textContent = String(count);
+                selectionCount.style.display = count ? 'block' : 'none';
+                const remaining = Math.max(0, 3 - count);
+                if (count === 0) {
+                    selectedText.textContent = 'No interests selected yet. Pick at least 3 to continue';
+                } else if (remaining > 0) {
+                    selectedText.textContent = `Great start! Pick ${remaining} more to continue`;
+                } else {
+                    selectedText.textContent = `Perfect! You\'ve selected ${count} interests. Ready to continue?`;
+                }
+                continueBtn.disabled = remaining > 0;
+            }
+
+            // Buttons & interactions (guarded bindings)
+            if (page1Continue) {
+                page1Continue.addEventListener('click', () => {
+                    const name = (fullNameInput?.value || '').trim();
+                    if (!name) return showError('Please enter your full name to continue.');
+                    storedName = name;
+                    showPage('page2');
+                    // focus first interactive element
+                    setTimeout(() => passionItems[0]?.focus?.(), 50);
+                });
+            }
+
+            if (continueBtn) {
+                continueBtn.addEventListener('click', () => {
+                    if (selectedPassions.length < 3) return showError('Please select at least 3 interests to continue.');
+                    showPage('signInPage');
+                    setTimeout(() => emailInput?.focus?.(), 50);
+                });
+            }
+
+            if (finishBtn) {
+                finishBtn.addEventListener('click', () => {
+                    const email = (emailInput?.value || '').trim();
+                    const password = (passwordInput?.value || '').trim();
+                    if (!email || !password) return showError('Please fill in all fields to continue.');
+                    if (!isValidEmail(email)) return showError('Please enter a valid email address.');
+                    // Success → redirect to main app
+                    setTimeout(() => { window.location.href = 'temp.html'; }, 600);
+                });
+            }
+
+            if (signInLink) {
+                signInLink.addEventListener('click', () => showPage('signInPage'));
+            }
+
+            // Enter key support
+            document.addEventListener('keydown', (e) => {
+                if (e.key !== 'Enter') return;
+                if (page1?.classList.contains('active')) return page1Continue?.click();
+                if (page2?.classList.contains('active')) return continueBtn?.click();
+                if (signInPage?.classList.contains('active')) return finishBtn?.click();
+            });
+
+            // --- Smoke Tests (non-intrusive) ---
+            runSmokeTests();
+
+            function assert(cond, msg) { if (!cond) { console.error('❌ TEST FAIL:', msg); return false; } console.log('✅', msg); return true; }
+            function runSmokeTests() {
+                const t1 = assert(!!page1 && !!page2 && !!signInPage, 'All three pages exist (#page1, #page2, #signInPage)');
+                const t2 = assert(!!fullNameInput, 'Full name input exists (#fullName)');
+                const t3 = assert(!!continueBtn && !!selectedText && !!selectionCount, 'Passion UI elements exist');
+                const t4 = assert(passionItems.length >= 9, 'Passion items rendered (>=9)');
+                const t5 = assert(!!emailInput && !!passwordInput && !!finishBtn, 'Sign-in elements exist');
+
+                // Simulate selecting 3 passions then revert
+                if (t4) {
+                    const chosen = passionItems.slice(0, 3);
+                    chosen.forEach(el => el.click());
+                    const t6 = assert(selectedPassions.length >= 3 && !continueBtn.disabled, 'Continue becomes enabled after 3 selections');
+                    // cleanup
+                    chosen.forEach(el => el.click());
+                    assert(continueBtn.disabled, 'Continue disabled again after unselect');
+                }
+            }
+        })();
+    </script>
+</body>
+
+</html>
